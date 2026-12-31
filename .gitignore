@@ -1,5 +1,15 @@
-__pycache__/
-*.py[cod]
-.venv/
+# Maven 和 Java 编译产物
+target/
+*.class
+
+# IntelliJ IDEA 本机配置
+.idea/
+*.iml
+out/
+
+# 本地环境与日志
 .env
 .env.*
+!.env.example
+*.log
+hs_err_pid*
