@@ -2,16 +2,19 @@
 
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        # 例如 /hello?name=小明，路径决定走哪个接口，参数决定返回什么。
         url = urlsplit(self.path)
         if url.path == "/health":
             self.send_json(200, {"status": "ok"})
         elif url.path == "/hello":
-            self.send_json(200, {"message": "你好，世界！"})
+            params = parse_qs(url.query)
+            name = params.get("name", ["世界"])[0].strip() or "世界"
+            self.send_json(200, {"message": f"你好，{name}！"})
         else:
             self.send_json(404, {"error": "未找到接口"})
 
